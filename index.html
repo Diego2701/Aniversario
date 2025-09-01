@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversario 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffb3bb;
+      font-family: 'Dancing Script', cursive;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin: 20px 0;
+      font-size: 50px;
+      color: #d6336c;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .polaroid {
+      width: 200px;
+      height: 260px;
+      background: white;
+      padding: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Modal overlay centrado */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      width: 540px;
+      max-width: 90%;
+      height: 750px;
+      perspective: 1200px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.8s;
+      position: relative;
+    }
+
+    .modal-content.flip {
+      transform: rotateY(180deg);
+    }
+
+    .modal-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .modal-front, .modal-back {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: absolute;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .modal-front img {
+      width: auto;
+      max-height: 680px;
+      margin-top: 12px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .modal-front-text {
+      margin-top: -8px;
+      font-size: 27px;
+      font-weight: bold;
+      color: #000000;
+      text-align: center;
+    }
+
+    /* Parte trasera centrada vertical y horizontal */
+    .modal-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .modal-back-text {
+      color: #000000;
+      font-size: 25px;
+      font-weight: 500;
+      text-align: center;
+      max-width: 90%;
+      margin-bottom: 20px;
+    }
+
+    .modal-back-date {
+      align-self: flex-start;
+      font-size: 20px;
+      color: #000000;
+      font-weight: normal;
+      margin-top: 10px;
+    }
+
+    /* Corazones flotando */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      color: rgba(255, 0, 80, 0.7);
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 0.8; }
+      100% { transform: translateY(-800px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>❤️¡Feliz Aniversario mi amor!❤️</h1>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="musicatp.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+  <div class="album" id="album">
+    <div class="polaroid" data-text-front="Tú y yo siempre ❤️">
+      <img src="fotos/1.jpg" alt="foto 1" data-back="Recuerdo aquel día cuando nos enrumbamos a Mangata. Ese día todo el mundo penso que estabamos en nuestra luna de miel. Amor mío, eres mi alegría, mi refugio y lo más especial de mi vida. Gracias por cada sonrisa compartida y por estar siempre a mi lado. ❤️" data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Un día como montaña rusa 🤭">
+      <img src="fotos/2.jpg" alt="foto 2" data-back="Ese día estuvimos en tu universidad y luego recorrimos juntos el centro histórico y la muralla. Fue un día lleno de fotos y risas, amor. ¿Recuerdas que te hice probar comida peruana? Además, nos encontramos con una vidente y después nos sentamos, mirándonos a los ojos. Sí, sí… sé lo que estarás pensando: ese día el borracho fui yo, ¡jajaja! 😅 Cada momento contigo se convierte en un recuerdo precioso que guardo en mi corazón. Te amo con toda mi alma. ❤️" data-date="30/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="El amor de mi vida 💕">
+      <img src="fotos/3.jpg" alt="foto 3" data-back="El título de esta foto describe todo lo que eres para mí: la pedida más esperada. Me encantaba cómo te veías de blanco. Eres lo que siempre soñé y la persona con la que quiero construir mi vida. Eres mi refugio y mi paz. Ese día, te pedí ser mi enamorada, mi novia, mi mujer, mi todo. Eres la dueña de mis pensamientos y de mi corazón. ❤️" data-date="01/08/2025">
+    </div>
+    <div class="polaroid" data-text-front="Como luna de miel 😍">
+      <img src="fotos/4.jpg" alt="foto 4" data-back="Nosotros en el bote rumbo a Mangata, un día lleno de risas. La señora del bote estaba muy tomada y no paraba de señalarnos el anillo, preguntando “¿y para cuándo?”. Reafirmo lo que digo: todos pensaban que estábamos de luna de miel, amor. Estuviste pegadita a mi lado todo el tiempo, y eso es todo lo que quiero en el mundo: que siempre estés junto a mí, amor mío. Prometo cuidarte, apoyarte y hacerte sonreír siempre. Mi amor por ti no tiene fin. ❤️" data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Salchipapaa027 🫣 ">
+      <img src="fotos/5.jpg" alt="foto 5" data-back="Te presento a Salchipapaa027, jajaja 😄❤️. El destino nos hizo un equipo imbatible y sé que juntos vamos a lograr todo, amor mío. Te amo con todo mi corazón… y con todas mis locuras también. ❤️" data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Diegogo 😎">
+      <img src="fotos/6.jpg" alt="foto 6" data-back="Aquel día fue de locos, pero eso será tema para otra foto. Hoy quiero decir que cada instante contigo es un capítulo hermoso de nuestra historia… y sé que vendrán muchos más. ❤️" data-date="29/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Mi reina hermosa ❤️">
+      <img src="fotos/7.jpg" alt="foto 7" data-back="Juntos podemos superar cualquier obstáculo. Gracias por ser mi compañera en cada aventura de la vida. Poco a poco nos vamos conociéndonos y funandonos pero siempre estaremos juntos 💕" data-date="29/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Mi ojitos lindos 👀">
+      <img src="fotos/8.jpg" alt="foto 8" data-back="Contigo aprendí lo que es el amor verdadero. Gracias por cada momento y por tanto cariño. Te amo ❤️ " data-date="29/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="La mejor fotógrafa mía 📷">
+      <img src="fotos/9.jpg" alt="foto 9" data-back="Quiero que sepas que siempre serás mi pensamiento feliz y mi abrazo seguro en cualquier parte del mundo. Te amo más de lo que las palabras pueden expresar." data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Amor mío ❤️">
+      <img src="fotos/10.jpg" alt="foto 10" data-back="Tus sonrisas me llenan de vida y tus abrazos me dan fuerza, amor mío. Gracias por existir en mi mundo ❤️." data-date="30/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Chica de mis sueños 💕">
+      <img src="fotos/11.jpg" alt="foto 11" data-back="Eres hermosa en cualquier forma mi amor. Mi corazón late más fuerte cada vez que pienso en ti. Eres lo mejor que me ha pasado ❤️. " data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Dueña de mis pensamientos 🥵">
+      <img src="fotos/12.jpg" alt="foto 12" data-back="Cuando estás así, me vuelves completamente loquito. Me encanta tu forma de ser y cómo me haces sentir. Nunca cambies, mi amor; quiero que seas la única en mi vida. ❤️" data-date="31/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Eres mía 💕">
+      <img src="fotos/13.jpg" alt="foto 13" data-back="Aquí empieza el relato de aquel día. Fue nuestra primera salida, y desde el inicio hasta el final la pasé increíble contigo, amor. Recuerdo que empezamos a tomar como locos, jaja; yo me detuve y tú seguías con el whisky, y nos tomamos un montón de fotos. Todo estuvo perfecto hasta que el catamarán se detuvo y salimos a la calle; tú querías continuar la diversión en otro lugar per nos fuimos a casa, y en el camino nos funamos jaja. Al llegar, traté de ser la mejor persona para ti, amor; siempre te cuidaré, porque eres mi persona favorita y única en mi vida. ¿Esperabas que contará aquí sobre lo que pasó después? Eso lo dejaré para la última foto. ❤️" data-date="29/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Getseparami❤️">
+      <img src="fotos/14.jpg" alt="foto 14" data-back="Entre risas y disfrutando lo rico de la comida, la pasamos recorriendo todo Getsemaní en busca de los paraguas para la foto, jaja. En el camino nos encontramos con la chica de las fotografías, y me encantó esta foto. Me gusta tomar tu mano y sentir que solo me importas tú, y solamente tú. Paseamos, nos sentamos a conversar y refrescarnos porque hacía calor, y al final hubo un truco con la fotógrafa y las fotos, jaja. Ese día nos preparábamos para nuestra noche especial, amor mío. ❤️" data-date="01/08/2025">
+    </div>
+    <div class="polaroid" data-text-front="Para siempre 😍">
+      <img src="fotos/15.jpg" alt="foto 15" data-back="Cada conversación, cada mirada, cada locura y cada cosa que hacemos nos complementa, amor. Me encanta sentir que nos comprendemos y que somos felices juntos. ❤️" data-date="30/07/2025">
+    </div>
+    <div class="polaroid" data-text-front="Mi chica especial 💕">
+      <img src="fotos/16.jpg" alt="foto 16" data-back="Aquí estamos en la última foto, y no, no es funa, jaja 😄. Es para decirte que agradezco cada día y cada momento que paso a tu lado. Me haces muy feliz, amor, y quiero cumplir todos los planes que tenemos juntos. Estoy aquí para apoyarte siempre. Te amo con todo mi corazón y cada parte de mi alma. Eres todo para mí. ❤️" data-date="29/07/2025">
+    </div>
+  </div>
+
+  <!-- Modal Polaroid -->
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent">
+      <div class="modal-inner">
+        <div class="modal-front">
+          <img src="" alt="Imagen">
+          <br>
+          <div class="modal-front-text" id="modalFrontText"></div>
+        </div>
+        <div class="modal-back">
+          <div class="modal-back-text" id="modalBackText"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const polaroids = document.querySelectorAll(".polaroid");
+    const modal = document.getElementById("modal");
+    const modalContent = document.getElementById("modalContent");
+    const modalFront = modalContent.querySelector(".modal-front img");
+    const modalFrontText = document.getElementById("modalFrontText");
+
+    polaroids.forEach(card => {
+      card.addEventListener("click", () => {
+        modal.style.display = "flex";
+        const img = card.querySelector("img");
+        modalFront.src = img.src;
+        modalFrontText.textContent = card.dataset.textFront || "";
+
+        const backText = img.dataset.back || "Solo tú";
+        const backDate = img.dataset.date || "";
+        document.getElementById("modalBackText").innerHTML = backText + `<div class="modal-back-date">${backDate}</div>`;
+
+        modalContent.classList.remove("flip");
+      });
+    });
+
+    modalContent.addEventListener("click", () => {
+      modalContent.classList.toggle("flip");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+
+    // Corazones flotando
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      const album = document.getElementById("album");
+      const albumRect = album.getBoundingClientRect();
+      const size = Math.random() * 20 + 15;
+      heart.style.fontSize = size + "px";
+      heart.style.position = "absolute";
+      const side = Math.random() < 0.5 ? "left" : "right";
+      heart.style.left = side === "left" ? albumRect.left - 40 + "px" : albumRect.right + 10 + "px";
+      heart.style.top = albumRect.top + Math.random() * albumRect.height + "px";
+      document.body.appendChild(heart);
+      heart.animate([
+        { transform: `translateY(0px)`, opacity: 0.8 },
+        { transform: `translateY(-100px)`, opacity: 0 }
+      ], { duration: Math.random() * 3000 + 3000, iterations: 1 });
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    window.onload = () => {
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.5;
+      music.play().catch(() => { console.log("Interacción requerida para reproducir música."); });
+      document.addEventListener("click", () => music.play());
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
